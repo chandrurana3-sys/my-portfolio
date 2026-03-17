@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar" aria-label="Snake game header">
+        <div class="brand">
+          <div class="brand__title">Snake</div>
+          <div class="brand__subtitle">Arrow keys / WASD · Space to pause</div>
+        </div>
+
+        <div class="scores" aria-label="Scores">
+          <div class="score">
+            <div class="score__label">Score</div>
+            <div class="score__value" id="score">0</div>
+          </div>
+          <div class="score">
+            <div class="score__label">Best</div>
+            <div class="score__value" id="best">0</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div class="canvasWrap">
+          <canvas id="game" width="600" height="600" aria-label="Snake game board"></canvas>
+
+          <div class="overlay" id="overlay" role="status" aria-live="polite">
+            <div class="overlay__card">
+              <div class="overlay__title" id="overlayTitle">Snake</div>
+              <div class="overlay__text" id="overlayText">
+                Eat the food. Don’t hit the walls or yourself.
+              </div>
+              <div class="overlay__actions">
+                <button class="btn btn--primary" id="btnStart" type="button">Start</button>
+                <button class="btn" id="btnRestart" type="button">Restart</button>
+              </div>
+              <div class="overlay__hint">
+                Controls: Arrow keys / WASD · Space: pause · R: restart
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="controls" aria-label="On-screen controls">
+          <div class="controls__row">
+            <button class="dpad" data-dir="up" type="button" aria-label="Up">▲</button>
+          </div>
+          <div class="controls__row">
+            <button class="dpad" data-dir="left" type="button" aria-label="Left">◀</button>
+            <button class="dpad dpad--center" data-action="pause" type="button" aria-label="Pause">
+              ⏯
+            </button>
+            <button class="dpad" data-dir="right" type="button" aria-label="Right">▶</button>
+          </div>
+          <div class="controls__row">
+            <button class="dpad" data-dir="down" type="button" aria-label="Down">▼</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__left">
+          Tip: Tap the arrows on mobile. The game speeds up slightly as you grow.
+        </div>
+        <div class="footer__right">
+          <button class="link" id="btnToggleGrid" type="button">Toggle grid</button>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
